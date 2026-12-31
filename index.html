@@ -141,67 +141,31 @@
 
   
     <script>
-  const openBtn = document.getElementById("openBtn");
-  const letter = document.getElementById("letter");
-  const bgMusic = document.getElementById("bgMusic");
-  const musicBtn = document.getElementById("musicBtn");
+  
+const openBtn = document.getElementById("openBtn");
+const letter = document.getElementById("letter");
 
-  bgMusic.loop = true;
-  let musicPlaying = false;
+openBtn.addEventListener("click", () => {
+  const isOpen = !letter.classList.contains("show");
 
-  async function startMusic() {
-    try {
-      await bgMusic.play();
-      musicPlaying = true;
-      musicBtn.textContent = "♫ Pause music";
-    } catch (error) {
-      musicPlaying = false;
-      musicBtn.textContent = "♫ Play music";
-    }
+  openBtn.classList.toggle("open", isOpen);
+  letter.hidden = !isOpen;
+  letter.classList.toggle("show", isOpen);
+  openBtn.setAttribute("aria-expanded", String(isOpen));
+
+  openBtn.querySelector(".button-label").textContent =
+    isOpen ? "Close your letter" : "Open your letter";
+
+  if (isOpen) {
+    setTimeout(() => {
+      letter.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 250);
   }
+});
 
-  function pauseMusic() {
-    bgMusic.pause();
-    musicPlaying = false;
-    musicBtn.textContent = "♫ Play music";
-  }
-
-  openBtn.addEventListener("click", () => {
-    const isOpen = !letter.classList.contains("show");
-
-    openBtn.classList.toggle("open", isOpen);
-    letter.hidden = !isOpen;
-    letter.classList.toggle("show", isOpen);
-    openBtn.setAttribute("aria-expanded", String(isOpen));
-
-    openBtn.querySelector(".button-label").textContent =
-      isOpen ? "Close your letter" : "Open your letter";
-
-    if (isOpen) {
-      startMusic();
-      setTimeout(() => {
-        letter.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }, 250);
-    } else {
-      pauseMusic();
-    }
-  });
-
-  musicBtn.addEventListener("click", () => {
-    if (musicPlaying) {
-      pauseMusic();
-    } else {
-      startMusic();
-    }
-  });
-
-  bgMusic.addEventListener("ended", () => {
-    musicPlaying = false;
-    musicBtn.textContent = "♫ Play music";
-  });
 </script>
 </body>
 </html>
